@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Digits of 2^n",
+      "id": "base",
+      "lean_fragment": "Nat.digits 10 (2 ^ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "form t^2",
+      "id": "root",
+      "lean_fragment": "∃ t : ℕ, 0 < t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "t not a power of 2",
+      "id": "nonpower",
+      "lean_fragment": "¬ ∃ j : ℕ, t = 2 ^ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "t^2",
+      "id": "square",
+      "lean_fragment": "Nat.digits 10 (t ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "rearranged with no leading zeros",
+      "id": "digits",
+      "lean_fragment": "List.Perm (Nat.digits 10 (2 ^ n)) (Nat.digits 10 (t ^ 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n has to be even",
+      "id": "parity",
+      "lean_fragment": "shallitSquare n → 2 ∣ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-2b77c3bd155e76b13b9f282afe41926e17e37829",
+  "reading": {
+    "en": {
+      "contribution": "The parity restriction explains why the remaining question concerns even exponents alone.",
+      "credit": "Jeffrey Shallit gave the parity argument in the first comment when he introduced the sequence.",
+      "motivation": "Can any odd exponent work, even with complete freedom to rearrange its digits?",
+      "statement": "Call a nonnegative integer $n$ admissible if the decimal digits of $2^n$ can be rearranged to give $t^2$ for a positive integer $t$ that is not a power of two. Use every digit with its original multiplicity. No leading zero is allowed.\n\nEvery admissible exponent $n$ is even.",
+      "title": "Even exponents are necessary for rearranging powers of two into squares"
+    },
+    "zh": {
+      "contribution": "这条奇偶性限制解释了为什么后续问题只需要考虑偶数指数。",
+      "credit": "Jeffrey Shallit 在提出数列时，在第一条评论中给出了指数必须为偶数的理由。",
+      "motivation": "即使可以任意重排数位，奇数指数有没有可能合格？",
+      "statement": "若能将 $2^n$ 的十进制数位重排成 $t^2$，其中 $t$ 是正整数且不是二的幂，就称非负整数 $n$ 合格。每种数字的出现次数保持不变，不允许前导零。\n\n每个合格的指数 $n$ 都是偶数。",
+      "title": "二的幂重排为平方数时指数必须是偶数"
+    }
+  },
+  "repository": "lean4human/L4H-20261230-210505-372F-ShallitEvenSquareRearrangementExponents",
+  "review_scope": {
+    "boundary_cases": "This implication does not assert the converse. No bound on the exponent is used.",
+    "correspondence": {
+      "conclusion": "Admissibility implies divisibility of the exponent by two.",
+      "correspondence": "The two positive numbers are written in base ten by the same canonical digits function. Neither list has zero padding. Permutation compares all multiplicities independently of the order in which the digits are stored. The root is positive and excluded from all powers of two, including one. The even exponents of two give exactly the powers of four.",
+      "definitions": "Natural exponents, positive integer roots, standard decimal expansions and permutations with repetitions.",
+      "hypotheses": "Exponents are nonnegative integers. The root is positive. The excluded powers of two include $2^0=1$. The two decimal expansions must have equal lengths.",
+      "reviewer": "site-review-ECxhf6sz2oD2zN3KNTuBDg6BBpIcaw9o6lebOThJ5X4",
+      "scope": "This implication does not assert the converse. No bound on the exponent is used.",
+      "source_statement": "Call a nonnegative integer $n$ admissible if the decimal digits of $2^n$ can be rearranged to give $t^2$ for a positive integer $t$ that is not a power of two. Use every digit with its original multiplicity. No leading zero is allowed.\n\nEvery admissible exponent $n$ is even."
+    },
+    "dependencies": "Natural numbers, exponentiation, decimal digits, lists, permutations and divisibility.",
+    "domains": "Natural exponents, positive integer roots, standard decimal expansions and permutations with repetitions.",
+    "nonvacuity": "Exponent eight admits the root twenty five as shown in the original examples. Even indices are unbounded.",
+    "preparer": "site-publication-2b77c3bd155e76b13b9f282afe41926e17e37829",
+    "reviewer": "site-review-ECxhf6sz2oD2zN3KNTuBDg6BBpIcaw9o6lebOThJ5X4",
+    "source_sha256": "a7371f799b970c29c82d7c6f8b2f03d5967c70cd923a9fc386d6db787fbceb2c",
+    "target_digest": "fe0d1dfa2269d13397a476846c379ab6231e284d25ec7c3cb8e506877d006958"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jeffrey Shallit"
+    ],
+    "locator": "Jeffrey Shallit, OEIS A337252, revision forty nine, lines five and six, membership condition and the necessary parity in the first comment.",
+    "path": "README.md",
+    "prior_credit": "Jeffrey Shallit gave the parity argument in the first comment when he introduced the sequence.",
+    "revision": "2b77c3bd155e76b13b9f282afe41926e17e37829",
+    "sha256": "a7371f799b970c29c82d7c6f8b2f03d5967c70cd923a9fc386d6db787fbceb2c"
+  },
+  "source_digest": "a7371f799b970c29c82d7c6f8b2f03d5967c70cd923a9fc386d6db787fbceb2c",
+  "sources": {
+    "README.md": {
+      "sha256": "a7371f799b970c29c82d7c6f8b2f03d5967c70cd923a9fc386d6db787fbceb2c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Defs\nimport Mathlib.Data.List.Perm.Basic\n\ndef shallitSquare (n : ℕ) : Prop :=\n  ∃ t : ℕ, 0 < t ∧ (¬ ∃ j : ℕ, t = 2 ^ j) ∧\n    List.Perm (Nat.digits 10 (2 ^ n)) (Nat.digits 10 (t ^ 2))\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, shallitSquare n → 2 ∣ n\n",
+    "state": "preparing",
+    "target_digest": "fe0d1dfa2269d13397a476846c379ab6231e284d25ec7c3cb8e506877d006958"
+  },
+  "target_id": "proposition"
+}
