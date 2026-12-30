@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At exponent zero the input is 1, and at exponent eight the input is 256.",
+      "clause": "base",
+      "conclusion": "The left digit list in the proposition directly encodes the source integer.",
+      "definitions": "The left digit list is taken from exactly 2 raised to n, in base ten.",
+      "dependencies": "Nat.digits at base ten is the canonical digit decomposition for the numeral.",
+      "hypotheses": "The fixed base of the power is two and the fixed digit radix is ten.",
+      "nonvacuity": "Every natural exponent yields a positive integer and a defined nonempty list.",
+      "quantifiers": "The exponent n ranges over natural numbers in each of the three targets.",
+      "scope_and_credit": "Line 5 of Shallit’s entry fixes both the power family and decimal convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent eight the eligible root 25 gives the square 625. Zero is excluded.",
+      "clause": "root",
+      "conclusion": "An admitted n supplies one t satisfying all root and digit conditions together.",
+      "definitions": "The quantified t is the positive integer square root of the rearrangement.",
+      "dependencies": "Squares of integers have the same values as squares of their nonnegative magnitudes.",
+      "hypotheses": "The positive-root conjunct rules out zero before the digit comparison.",
+      "nonvacuity": "The explicit root 25 at exponent 8 satisfies the positivity condition.",
+      "quantifiers": "An existential natural t is inside the admission predicate for each n.",
+      "scope_and_credit": "Line 5 concerns the root of the rearranged decimal square in the definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial square at exponent zero has root one, the zeroth power of two.",
+      "clause": "nonpower",
+      "conclusion": "For an even exponent the comparison excludes the original square root, which is two raised to half the exponent. All other powers of two are excluded as well.",
+      "definitions": "The negated existential excludes exactly the powers of two, including exponent zero.",
+      "dependencies": "A positive square is a power of two exactly when its positive root is a power of two.",
+      "hypotheses": "The positive-root restriction remains separate from the power-of-two exclusion.",
+      "nonvacuity": "The root 25 lies between 16 and 32 and satisfies the exclusion.",
+      "quantifiers": "Each proposed root t is tested against all natural exponents j.",
+      "scope_and_credit": "Line 5 in the fixed edition explicitly applies the exclusion to t.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For exponent eight and root 25 the power and square are 256 and 625 respectively.",
+      "clause": "square",
+      "conclusion": "An admitted witness supplies a decimal square of the entire rearranged integer.",
+      "definitions": "The Lean exponent 2 on t yields multiplication of the root by itself.",
+      "dependencies": "Both sides use the same radix ten, with the ordinary natural-number power.",
+      "hypotheses": "The positive root is carried by the same existential that requires digit equality.",
+      "nonvacuity": "The right integer is positive and its canonical digits are defined for every eligible root.",
+      "quantifiers": "For each witness t the right digit list is computed from exactly its square.",
+      "scope_and_credit": "Line 5 requires a square; lines 10–11 provide its first source example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For exponent 22 and root 643 the lengths 7 and 6 differ, so the padded example fails this predicate.",
+      "clause": "digits",
+      "conclusion": "A permutation of canonical digits is equivalent to the required unpadded rearrangement.",
+      "definitions": "List.Perm compares lists up to reordering with multiplicities and length preserved.",
+      "dependencies": "Reversing both canonical expansions for Nat.digits does not affect permutation.",
+      "hypotheses": "Each list is Nat.digits of a positive integer, so neither list contains padding.",
+      "nonvacuity": "The digit lists for 256 and 625 match as multisets with no leading zero.",
+      "quantifiers": "The two digit lists are compared for the same n and existentially chosen t.",
+      "scope_and_credit": "Line 5 supplies the unpadded rule and line 8 separately labels the padded variant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent one the remainder modulo nine is two, which is absent from the square residues. Exponent 22 is even and still has no eligible root.",
+      "clause": "parity",
+      "conclusion": "Every admitted exponent must be even; the statement imposes no sufficiency direction.",
+      "definitions": "The natural divisibility statement 2 divides n is the exact meaning of an even exponent.",
+      "dependencies": "Digit rearrangement preserves the residue modulo 9; the odd-power and square residue sets are disjoint.",
+      "hypotheses": "The only premise is admission under the original positive-root and digit conditions.",
+      "nonvacuity": "The hypothesis holds at exponent eight by its explicit witness, so the implication has real instances.",
+      "quantifiers": "For every natural n the Lean implication requires evenness whenever there is an admitted witness.",
+      "scope_and_credit": "Line 6 contains Shallit’s proof; the written-proof citation correctly locates it.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c717ade8d0c3ef37d4135f4fda4883082a8feee4c935558c9e5908bf5b88a8a3",
+  "repository": "lean4human/L4H-20261230-210505-372F-ShallitEvenSquareRearrangementExponents",
+  "reviewer_operation": "site-review-ECxhf6sz2oD2zN3KNTuBDg6BBpIcaw9o6lebOThJ5X4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Lines 5–6. The sixth power of two leaves remainder one modulo nine. The odd-power cycle gives remainders 2, 8 and 5 at exponents 1, 3 and 5. A square has remainder 0, 1, 4 or 7. Each digit contributes its value because ten leaves remainder one modulo nine. Equal digit multiplicities force equal residues, so the sets must meet for an odd exponent witness. They are disjoint. The bilingual statements and Lean target retain the admission predicate and the same implication. The exact frozen manuscript and Lean digests matched. Both language versions render and repeat the same target conditions.",
+  "source_digest": "a7371f799b970c29c82d7c6f8b2f03d5967c70cd923a9fc386d6db787fbceb2c",
+  "target_id": "proposition"
+}
