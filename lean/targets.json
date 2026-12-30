@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "fe0d1dfa2269d13397a476846c379ab6231e284d25ec7c3cb8e506877d006958",
-      "source": {
-        "revision": "2b77c3bd155e76b13b9f282afe41926e17e37829",
-        "path": "README.md",
-        "sha256": "a7371f799b970c29c82d7c6f8b2f03d5967c70cd923a9fc386d6db787fbceb2c",
-        "authors": [
-          "Jeffrey Shallit"
-        ],
-        "locator": "Jeffrey Shallit, OEIS A337252, revision forty nine, lines five and six, membership condition and the necessary parity in the first comment.",
-        "prior_credit": "Jeffrey Shallit gave the parity argument in the first comment when he introduced the sequence."
-      },
       "reading": {
         "en": {
           "statement": "Call a nonnegative integer $n$ admissible if the decimal digits of $2^n$ can be rearranged to give $t^2$ for a positive integer $t$ that is not a power of two. Use every digit with its original multiplicity. No leading zero is allowed.\n\nEvery admissible exponent $n$ is even.",
@@ -35,7 +23,43 @@
           "title": "二的幂重排为平方数时指数必须是偶数",
           "value": "这条奇偶性限制解释了为什么后续问题只需要考虑偶数指数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "This implication does not assert the converse. No bound on the exponent is used.",
+        "correspondence": {
+          "conclusion": "Admissibility implies divisibility of the exponent by two.",
+          "correspondence": "The two positive numbers are written in base ten by the same canonical digits function. Neither list has zero padding. Permutation compares all multiplicities independently of the order in which the digits are stored. The root is positive and excluded from all powers of two, including one. The even exponents of two give exactly the powers of four.",
+          "definitions": "Natural exponents, positive integer roots, standard decimal expansions and permutations with repetitions.",
+          "hypotheses": "Exponents are nonnegative integers. The root is positive. The excluded powers of two include $2^0=1$. The two decimal expansions must have equal lengths.",
+          "reviewer": "site-review-ECxhf6sz2oD2zN3KNTuBDg6BBpIcaw9o6lebOThJ5X4",
+          "scope": "This implication does not assert the converse. No bound on the exponent is used.",
+          "source_statement": "Call a nonnegative integer $n$ admissible if the decimal digits of $2^n$ can be rearranged to give $t^2$ for a positive integer $t$ that is not a power of two. Use every digit with its original multiplicity. No leading zero is allowed.\n\nEvery admissible exponent $n$ is even."
+        },
+        "dependencies": "Natural numbers, exponentiation, decimal digits, lists, permutations and divisibility.",
+        "domains": "Natural exponents, positive integer roots, standard decimal expansions and permutations with repetitions.",
+        "evidence": {
+          "audit_sha256": "ef07f79f4fcd2a9fdbfcc1a085218252c01db579057d6089ce19f6a63ff92e01",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c717ade8d0c3ef37d4135f4fda4883082a8feee4c935558c9e5908bf5b88a8a3"
+        },
+        "nonvacuity": "Exponent eight admits the root twenty five as shown in the original examples. Even indices are unbounded.",
+        "preparer": "site-publication-2b77c3bd155e76b13b9f282afe41926e17e37829",
+        "reviewer": "site-review-ECxhf6sz2oD2zN3KNTuBDg6BBpIcaw9o6lebOThJ5X4",
+        "source_sha256": "a7371f799b970c29c82d7c6f8b2f03d5967c70cd923a9fc386d6db787fbceb2c",
+        "target_digest": "fe0d1dfa2269d13397a476846c379ab6231e284d25ec7c3cb8e506877d006958"
+      },
+      "source": {
+        "authors": [
+          "Jeffrey Shallit"
+        ],
+        "locator": "Jeffrey Shallit, OEIS A337252, revision forty nine, lines five and six, membership condition and the necessary parity in the first comment.",
+        "path": "README.md",
+        "prior_credit": "Jeffrey Shallit gave the parity argument in the first comment when he introduced the sequence.",
+        "revision": "2b77c3bd155e76b13b9f282afe41926e17e37829",
+        "sha256": "a7371f799b970c29c82d7c6f8b2f03d5967c70cd923a9fc386d6db787fbceb2c"
+      },
+      "state": "ready",
+      "target_digest": "fe0d1dfa2269d13397a476846c379ab6231e284d25ec7c3cb8e506877d006958"
     }
   }
 }
