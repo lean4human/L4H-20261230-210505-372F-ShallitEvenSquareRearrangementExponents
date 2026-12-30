@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261230-210505-372F-ShallitEvenSquareRearrangementExponents",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "fe0d1dfa2269d13397a476846c379ab6231e284d25ec7c3cb8e506877d006958",
+      "source": {
+        "revision": "2b77c3bd155e76b13b9f282afe41926e17e37829",
+        "path": "README.md",
+        "sha256": "a7371f799b970c29c82d7c6f8b2f03d5967c70cd923a9fc386d6db787fbceb2c",
+        "authors": [
+          "Jeffrey Shallit"
+        ],
+        "locator": "Jeffrey Shallit, OEIS A337252, revision forty nine, lines five and six, membership condition and the necessary parity in the first comment.",
+        "prior_credit": "Jeffrey Shallit gave the parity argument in the first comment when he introduced the sequence."
+      },
+      "reading": {
+        "en": {
+          "statement": "Call a nonnegative integer $n$ admissible if the decimal digits of $2^n$ can be rearranged to give $t^2$ for a positive integer $t$ that is not a power of two. Use every digit with its original multiplicity. No leading zero is allowed.\n\nEvery admissible exponent $n$ is even.",
+          "title": "Even exponents are necessary for rearranging powers of two into squares",
+          "value": "The parity restriction explains why the remaining question concerns even exponents alone."
+        },
+        "zh": {
+          "statement": "若能将 $2^n$ 的十进制数位重排成 $t^2$，其中 $t$ 是正整数且不是二的幂，就称非负整数 $n$ 合格。每种数字的出现次数保持不变，不允许前导零。\n\n每个合格的指数 $n$ 都是偶数。",
+          "title": "二的幂重排为平方数时指数必须是偶数",
+          "value": "这条奇偶性限制解释了为什么后续问题只需要考虑偶数指数。"
+        }
+      }
+    }
+  }
 }
